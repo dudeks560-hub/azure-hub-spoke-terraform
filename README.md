@@ -55,7 +55,7 @@ flowchart LR
 
 1. Clone the repository and navigate to the project directory:
    ```bash
-   git clone https://github.com/dudeks560-hub/azure-hub-spoke-terraform
+   git clone https://github.com/dudeks560-hub/azure-hub-spoke-terraform.git
    cd azure-hub-spoke-terraform
    ```
 
@@ -81,7 +81,9 @@ flowchart LR
 ## Verifying Traffic Through the NVA
 
 <img width="945" height="576" alt="image" src="https://github.com/user-attachments/assets/2cfd1bbd-c101-4b8c-a531-7ea4e5f3d040" />
+Ping from Spoke 1 (10.1.1.4) to Spoke 2 (10.2.1.4) — note ttl=63 confirming routing through the NVA.
 <img width="945" height="593" alt="image" src="https://github.com/user-attachments/assets/9552b3d1-86dd-48a2-852f-9983316005d5" />
+Ping from Spoke 2 (10.1.1.4) to Spoke 1 (10.2.1.4) — note ttl=63 confirming routing through the NVA.
 
 ## Cleanup
 
