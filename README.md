@@ -79,24 +79,9 @@ flowchart LR
    ```
 
 ## Verifying Traffic Through the NVA
+
 <img width="945" height="576" alt="image" src="https://github.com/user-attachments/assets/2cfd1bbd-c101-4b8c-a531-7ea4e5f3d040" />
 <img width="945" height="593" alt="image" src="https://github.com/user-attachments/assets/9552b3d1-86dd-48a2-852f-9983316005d5" />
-
-Once `terraform apply` finishes, the `Outputs` section provides ready-to-use SSH commands and private IP addresses.
-
-1. In your first terminal window, SSH into `nva` and start capturing ICMP traffic:
-   ```bash
-   ssh -i ssh_key.pem azureuser@<PUBLIC_IP_NVA>
-   sudo tcpdump -i eth0 icmp
-   ```
-
-2. In a second terminal window, SSH into `spoke1` and ping the private IP of `spoke2`:
-   ```bash
-   ssh -i ssh_key.pem azureuser@<PUBLIC_IP_SPOKE1>
-   ping <PRIVATE_IP_SPOKE2>
-   ```
-
-Seeing `ICMP echo request` and `ICMP echo reply` packets in `tcpdump` confirms that traffic between Spoke 1 and Spoke 2 is routed through the NVA.
 
 ## Cleanup
 
