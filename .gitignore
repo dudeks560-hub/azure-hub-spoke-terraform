@@ -1,0 +1,26 @@
+# Local Terraform directory and provider plugins
+.terraform/
+.terraform.lock.hcl
+
+# State files (contain sensitive data and environment structure)
+*.tfstate
+*.tfstate.*
+
+# Crash logs and local variable files
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Automatically generated SSH private key
+ssh_key.pem
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
