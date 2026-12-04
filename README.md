@@ -55,8 +55,8 @@ flowchart LR
 
 1. Clone the repository and navigate to the project directory:
    ```bash
-   git clone <YOUR_REPOSITORY_URL>
-   cd <DIRECTORY_NAME>
+   git clone https://github.com/dudeks560-hub/azure-hub-spoke-terraform
+   cd azure-hub-spoke-terraform
    ```
 
 2. Log in to Azure and export your subscription ID:
