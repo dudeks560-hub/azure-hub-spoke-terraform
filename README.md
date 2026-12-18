@@ -29,7 +29,6 @@ flowchart LR
 * **VNet Peering:** Hub is peered separately with Spoke 1 and Spoke 2 (`allow_forwarded_traffic = true`). There is no direct peering between Spokes (Azure VNet peering is non-transitive).
 * **NVA (IP Forwarding):** Packet forwarding is enabled at two layers — on the Azure NIC (`ip_forwarding_enabled = true`) and in the Linux kernel via `cloud-init` (`net.ipv4.ip_forward=1`).
 * **Routing (UDR):** Route tables attached to Spoke 1 and Spoke 2 subnets direct inter-spoke traffic to the NVA's private IP (`10.0.1.4`).
-* **Security (NSG):** SSH access (port 22) is automatically restricted to the current public IP of the machine running Terraform.
 * **Key Automation:** An SSH key pair is automatically generated during deployment (`ssh_key.pem`).
 * **Security (NSG):** SSH access (port 22) is automatically restricted to the current public IP of the machine running Terraform. Inter-spoke traffic is restricted strictly to ICMP between workload subnets (`10.1.1.0/24` and `10.2.1.0/24`), with an explicit `Deny` rule (priority `200`) overriding Azure's default `AllowVnetInBound` (`65000`) rule.
 
@@ -37,6 +36,7 @@ flowchart LR
 
 ```text
 .
+├── images/        # Traffic routing and NSG filtering verification screenshots
 ├── providers.tf   # Terraform and provider versions (azurerm ~> 4.0)
 ├── variables.tf   # Deployment parameters (region, VM size, admin username)
 ├── main.tf        # Resource Group, public IP detection, SSH key generation
@@ -81,16 +81,13 @@ flowchart LR
 
 ## Verification (Routing & NSG Filtering)
 
-<img width="945" height="576" alt="image" src="https://github.com/user-attachments/assets/2cfd1bbd-c101-4b8c-a531-7ea4e5f3d040" />
+![Ping and NC test from Spoke 1 to Spoke 2](images/ping-spoke1-to-spoke2.png)
 
+Ping from Spoke 1 (`10.1.1.4`) to Spoke 2 (`10.2.1.4`) succeeds with `ttl=63` (confirming routing through the NVA), while TCP traffic on port 22 (`nc -zv -w 3 10.2.1.4 22`) times out due to the explicit NSG `Deny` rule.
 
-Ping from Spoke 1 (10.1.1.4) to Spoke 2 (10.2.1.4) — note ttl=63 confirming routing through the NVA.
+![Ping and NC test from Spoke 2 to Spoke 1](images/ping-spoke2-to-spoke1.png)
 
-
-<img width="945" height="593" alt="image" src="https://github.com/user-attachments/assets/9552b3d1-86dd-48a2-852f-9983316005d5" />
-
-
-Ping from Spoke 2 (10.2.1.4) to Spoke 1 (10.1.1.4) — note ttl=63 confirming routing through the NVA.
+Ping from Spoke 2 (`10.2.1.4`) to Spoke 1 (`10.1.1.4`) succeeds with `ttl=63`, and TCP traffic on port 22 (`nc -zv -w 3 10.1.1.4 22`) times out, confirming symmetrical NSG filtering in both directions.
 
 ## Cleanup
 
