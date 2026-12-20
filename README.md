@@ -36,14 +36,15 @@ flowchart LR
 
 ```text
 .
-├── images/        # Traffic routing and NSG filtering verification screenshots
-├── providers.tf   # Terraform and provider versions (azurerm ~> 4.0)
-├── variables.tf   # Deployment parameters (region, VM size, admin username)
-├── main.tf        # Resource Group, public IP detection, SSH key generation
-├── hub.tf         # Hub VNet, NSG, and Linux NVA with cloud-init
-├── spoke1.tf      # Spoke 1 VNet, Peering, UDR, NSG, and VM
-├── spoke2.tf      # Spoke 2 VNet, Peering, UDR, NSG, and VM
-└── outputs.tf     # Ready-to-use SSH commands and private IP addresses
+├── .github/workflows/terraform_ci.yml  # GitHub Actions CI (terraform fmt & validate)
+├── images/                             # Traffic routing and NSG filtering verification screenshots
+├── providers.tf                        # Terraform and provider versions (azurerm ~> 4.0)
+├── variables.tf                        # Deployment parameters (region, VM size, admin username)
+├── main.tf                             # Resource Group, public IP detection, SSH key generation
+├── hub.tf                              # Hub VNet, NSG, and Linux NVA with cloud-init
+├── spoke1.tf                           # Spoke 1 VNet, Peering, UDR, NSG, and VM
+├── spoke2.tf                           # Spoke 2 VNet, Peering, UDR, NSG, and VM
+└── outputs.tf                          # Ready-to-use SSH commands and private IP addresses
 ```
 
 ## Prerequisites
